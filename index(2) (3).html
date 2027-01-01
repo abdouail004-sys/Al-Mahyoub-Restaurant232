@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطاعم وبروست المهيوب الحديث</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            50: '#EAF3FC',
+                            100: '#CFE3F8',
+                            200: '#9EC5F0',
+                            600: '#1D6FD8',
+                            700: '#0F4C81',
+                            800: '#0B3A63',
+                            900: '#072744',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F4F8FC;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(15, 76, 129, 0.16);
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Splash Screen (Non-blocking, auto-dismissed + click-to-dismiss) -->
+    <div id="splashScreen" onclick="hideSplashScreen()" title="اضغط للدخول فوراً" class="fixed inset-0 z-50 bg-gradient-to-b from-royal-900 via-royal-700 to-royal-600 flex flex-col items-center justify-center text-white p-6 transition-opacity duration-200 cursor-pointer">
+        <div class="w-28 h-28 rounded-full bg-white p-1.5 shadow-2xl border-4 border-royal-100 overflow-hidden mb-4 flex items-center justify-center">
+            <img id="splashLogo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Ccircle cx='80' cy='80' r='76' fill='%23FFFFFF' stroke='%230F4C81' stroke-width='5'/%3E%3Ctext x='80' y='74' text-anchor='middle' font-family='Arial,sans-serif' font-size='34' font-weight='900' fill='%230F4C81'%3EMRB%3C/text%3E%3Ctext x='80' y='108' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%231D6FD8'%3E%D8%A7%D9%84%D9%85%D9%87%D9%8A%D9%88%D8%A8%3C/text%3E%3C/svg%3E" alt="شعار مطاعم وبروست المهيوب الحديث" class="w-full h-full object-contain rounded-full">
+        </div>
+        <h1 class="text-2xl font-black tracking-tight text-center">مطاعم وبروست المهيوب الحديث</h1>
+        <p class="text-royal-100 text-sm mt-1">صنعاء - شارع تعز - بعد جسر دار سلم - الثلاثين</p>
+        <div class="mt-6 flex items-center gap-2 text-xs text-royal-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+            <span>جاري تحميل القائمة...</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-gradient-to-l from-royal-700 to-royal-600 text-white shadow-lg border-b border-royal-800">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-1 border-2 border-royal-100 shadow flex-shrink-0 overflow-hidden flex items-center justify-center">
+                    <img id="headerLogo" src="" alt="شعار المطعم" class="w-full h-full object-contain rounded-full">
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-xl font-black leading-tight truncate">مطاعم وبروست المهيوب الحديث</h1>
+                    <p class="text-[11px] sm:text-xs text-royal-100 flex items-center gap-1.5 truncate">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>صنعاء - شارع تعز - بعد جسر دار سلم - الثلاثين</span>
+                        <span class="hidden sm:inline">•</span>
+                        <span class="hidden md:inline font-bold text-white">يوجد لدينا توصيل <span dir="ltr">779506077</span></span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <span id="adminBadge" class="hidden bg-amber-300 text-royal-900 text-xs font-extrabold px-2.5 py-1 rounded-full">
+                    وضع الإدارة
+                </span>
+                <button onclick="shareAppWhatsApp()" title="مشاركة رابط التطبيق عبر واتساب" class="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-2 rounded-xl font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span class="hidden sm:inline">مشاركة</span>
+                </button>
+                <button onclick="openCartModal()" class="relative bg-white text-royal-800 hover:bg-royal-50 px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-royal-700"></i>
+                    <span>السلة</span>
+                    <span id="cartCountBadge" class="bg-royal-700 text-white text-[11px] font-black px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-5">
+
+        <!-- Search & Info Banner -->
+        <section class="bg-white rounded-2xl p-4 border border-royal-100 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-royal-600 text-sm"></i>
+                <input type="text" id="searchInput" oninput="renderMenu()" placeholder="ابحث عن بروست، شاورما، مشويات، عصائر..." class="w-full bg-royal-50/70 border border-royal-200 focus:border-royal-700 focus:bg-white rounded-xl pr-10 pl-4 py-2.5 text-sm outline-none transition">
+            </div>
+            <div class="flex items-center justify-between md:justify-end gap-3 text-xs text-slate-600">
+                <span class="bg-royal-700 text-white px-3.5 py-2 rounded-xl font-extrabold shadow-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-motorcycle"></i>
+                    <span>يوجد لدينا توصيل <span dir="ltr">779506077</span></span>
+                </span>
+                <span class="bg-royal-50 text-royal-800 border border-royal-200 px-3 py-2 rounded-xl font-bold">
+                    <i class="fa-solid fa-shield-halved ml-1"></i> الأسعار معتمدة من الإدارة
+                </span>
+                <a href="https://wa.me/967779506077" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl font-bold transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>واتساب</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Admin Toolbar (Visible only after PIN login) -->
+        <section id="adminToolbar" class="hidden bg-royal-50 border-2 border-royal-200 rounded-2xl p-4 shadow-sm space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-sm font-black text-royal-900 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-royal-700"></i> لوحة تحكم الإدارة (إضافة وتعديل الأسعار والأصناف)
+                    </h2>
+                    <p class="text-xs text-slate-600 mt-0.5">الزبون لا يستطيع تعديل أو إضافة الأسعار. التعديلات تُحفظ تلقائياً.</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="openItemModal()" class="bg-royal-700 hover:bg-royal-800 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus-circle"></i> إضافة صنف
+                    </button>
+                    <button onclick="openJaibModal()" class="bg-white hover:bg-royal-100 text-royal-800 border border-royal-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-wallet"></i> محفظة جيب
+                    </button>
+                    <button onclick="openShareSettingsModal()" class="bg-white hover:bg-royal-100 text-royal-800 border border-royal-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-link"></i> رابط التطبيق
+                    </button>
+                    <button onclick="shareAppWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp"></i> مشاركة واتساب
+                    </button>
+                    <button onclick="openPinModal()" class="bg-white hover:bg-royal-100 text-royal-800 border border-royal-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-key"></i> تغيير الرمز
+                    </button>
+                    <button onclick="logoutAdmin()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i> خروج
+                    </button>
+                </div>
+            </div>
+
+            <!-- Inline Logo Management inside Admin Panel -->
+            <div class="bg-white border border-royal-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-16 h-16 rounded-full bg-white border-2 border-royal-200 p-1 overflow-hidden flex items-center justify-center flex-shrink-0">
+                        <img id="adminPanelLogoPreview" src="" alt="معاينة شعار الإدارة" class="w-full h-full object-contain rounded-full">
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-black text-royal-900">إدارة شعار المطعم (بدون أي فلاتر أو تعديل ألوان)</p>
+                        <p class="text-[11px] text-slate-500">ارفع صورة من الجهاز أو أدخل رابطاً مباشراً أو أزل الشعار المخصص.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <label class="bg-royal-50 hover:bg-royal-100 text-royal-800 border border-royal-200 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-upload"></i> رفع شعار
+                        <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+                    </label>
+                    <button type="button" onclick="openLogoModal()" class="bg-royal-700 hover:bg-royal-800 text-white px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen-to-square"></i> رابط / معاينة
+                    </button>
+                    <button type="button" onclick="removeCustomLogo()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-trash"></i> إزالة
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Bar -->
+        <section id="categoriesBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></section>
+
+        <!-- Menu Grid -->
+        <section id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl p-10 text-center border border-royal-100">
+            <i class="fa-solid fa-utensils text-4xl text-royal-300 mb-3"></i>
+            <p class="text-base font-bold text-slate-700">لا توجد أصناف مطابقة للبحث</p>
+            <p class="text-xs text-slate-500 mt-1">جرّب اختيار قسم آخر أو مسح كلمة البحث.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-royal-900 text-royal-100 mt-10">
+        <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="text-center sm:text-right space-y-1">
+                <p class="font-black text-white text-sm">مطاعم وبروست المهيوب الحديث</p>
+                <p>صنعاء - شارع تعز - بعد جسر دار سلم - الثلاثين • يوجد لدينا توصيل: <span dir="ltr" class="font-bold text-white">779506077</span></p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap justify-center">
+                <button onclick="shareAppWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl font-bold transition flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i> مشاركة التطبيق
+                </button>
+                <button id="adminLoginBtn" onclick="openPinLoginModal()" class="bg-royal-700 hover:bg-royal-600 text-white px-4 py-2 rounded-xl font-bold transition flex items-center gap-2">
+                    <i class="fa-solid fa-lock"></i> دخول الإدارة
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart & Checkout Modal -->
+    <div id="cartModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="bg-royal-700 text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="text-base sm:text-lg font-black flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping"></i> سلة الطلبات
+                </h3>
+                <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4 flex-1">
+                <div id="cartItemsContainer" class="space-y-2.5"></div>
+
+                <div id="cartEmptyMsg" class="hidden text-center py-8 text-slate-500 text-sm">
+                    السلة فارغة حالياً. أضف أصنافاً من القائمة للبدء بالطلب.
+                </div>
+
+                <div id="checkoutFormSection" class="hidden border-t border-royal-100 pt-4 space-y-3">
+                    <div class="flex items-center justify-between bg-royal-50 border border-royal-200 rounded-2xl px-4 py-3">
+                        <span class="text-sm font-bold text-royal-900">الإجمالي الكلي:</span>
+                        <span id="cartTotalText" class="text-lg font-black text-royal-800">0 ريال</span>
+                    </div>
+
+                    <div class="bg-royal-700 text-white rounded-xl px-3.5 py-2 text-xs font-extrabold flex items-center justify-between">
+                        <span><i class="fa-solid fa-motorcycle ml-1"></i> يوجد لدينا توصيل</span>
+                        <span dir="ltr">+967 779 506 077</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input type="text" id="customerName" placeholder="الاسم الكريم (مطلوب)" class="w-full bg-white border border-royal-200 focus:border-royal-700 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                        <input type="tel" id="customerPhone" dir="ltr" inputmode="tel" placeholder="رقم جوال / واتساب الزبون (مطلوب)" class="w-full bg-white border border-royal-200 focus:border-royal-700 rounded-xl px-3.5 py-2.5 text-sm outline-none text-right">
+                    </div>
+
+                    <input type="text" id="customerAddress" placeholder="العنوان / الحي (مطلوب)" class="w-full bg-white border border-royal-200 focus:border-royal-700 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+
+                    <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+                        <input type="checkbox" id="rememberCustomer" checked class="w-4 h-4 accent-royal-700 rounded">
+                        <span>حفظ بياناتي للطلبات القادمة على هذا الجهاز</span>
+                    </label>
+
+                    <!-- Payment Method Selector -->
+                    <div class="bg-royal-50/60 border border-royal-200 rounded-2xl p-3 space-y-2.5">
+                        <label class="block text-xs font-extrabold text-royal-900">طريقة الدفع *</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-royal-200 bg-white cursor-pointer transition">
+                                <input type="radio" name="paymentMethod" value="cash" checked onchange="togglePaymentInfo()" class="w-4 h-4 accent-royal-700">
+                                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-money-bill-wave text-emerald-600 ml-1"></i> الدفع عند الاستلام</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-royal-200 bg-white cursor-pointer transition">
+                                <input type="radio" name="paymentMethod" value="jaib" onchange="togglePaymentInfo()" class="w-4 h-4 accent-royal-700">
+                                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-wallet text-royal-700 ml-1"></i> محفظة جيب</span>
+                            </label>
+                        </div>
+                        <div id="jaibPaymentBox" class="hidden bg-white border border-royal-200 rounded-xl p-3 text-xs text-royal-900 space-y-1">
+                            <p class="font-extrabold flex items-center gap-1.5"><i class="fa-solid fa-circle-info text-royal-700"></i> بيانات التحويل عبر محفظة جيب:</p>
+                            <p id="jaibWalletDetails" class="font-bold text-slate-700 leading-relaxed"></p>
+                            <p class="text-[11px] text-slate-500">يرجى إرفاق صورة إشعار التحويل في محادثة الواتساب بعد إرسال الطلب.</p>
+                        </div>
+                    </div>
+
+                    <textarea id="customerNotes" rows="2" placeholder="ملاحظات إضافية (مثال: بدون شطة، زيادة ثوم، سفري...)" class="w-full bg-white border border-royal-200 focus:border-royal-700 rounded-xl px-3.5 py-2 text-sm outline-none resize-none"></textarea>
+
+                    <button onclick="sendWhatsAppOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i> إرسال الطلب عبر واتساب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIN Login Modal -->
+    <div id="pinLoginModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center">
+            <div class="w-20 h-20 rounded-full bg-white border-2 border-royal-200 p-1 mx-auto mb-3 overflow-hidden flex items-center justify-center">
+                <img id="loginLogo" src="" alt="شعار الإدارة" class="w-full h-full object-contain rounded-full">
+            </div>
+            <h3 class="text-lg font-black text-royal-900">دخول الإدارة</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">أدخل رمز الدخول السري لإدارة الأسعار والأصناف (الافتراضي: 1234)</p>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+                <input type="password" id="pinLoginInput" inputmode="numeric" required placeholder="رمز الدخول PIN" class="w-full text-center tracking-widest text-lg font-black bg-royal-50 border border-royal-200 focus:border-royal-700 rounded-xl py-3 outline-none">
+                <div class="flex gap-2">
+                    <button type="submit" class="flex-1 bg-royal-700 hover:bg-royal-800 text-white py-3 rounded-xl font-bold text-sm transition">دخول</button>
+                    <button type="button" onclick="closePinLoginModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 rounded-xl font-bold text-sm transition">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add / Edit Item Modal -->
+    <div id="itemModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="itemModalTitle" class="text-lg font-black text-royal-900">إضافة صنف جديد</h3>
+                <button onclick="closeItemModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="saveMenuItem(event)" class="space-y-3.5">
+                <input type="hidden" id="editItemId">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">اسم الصنف</label>
+                    <input type="text" id="itemName" required placeholder="مثال: بروست عادي (حبة كاملة)" class="w-full bg-royal-50 border border-royal-200 focus:border-royal-700 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">القسم</label>
+                        <select id="itemCategory" class="w-full bg-royal-50 border border-royal-200 focus:border-royal-700 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                            <option value="بروست ودجاج">بروست ودجاج</option>
+                            <option value="شاورما وسندوتشات">شاورما وسندوتشات</option>
+                            <option value="مشويات">مشويات</option>
+                            <option value="وجبات شعبية">وجبات شعبية</option>
+                            <option value="مقبلات وبطاطس">مقبلات وبطاطس</option>
+                            <option value="عصائر ومشروبات">عصائر ومشروبات</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">السعر (ريال يمني)</label>
+                        <input type="number" id="itemPrice" min="0" step="50" required placeholder="3600" class="w-full bg-royal-50 border border-royal-200 focus:border-royal-700 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">الوصف / المكونات (اختياري)</label>
+                    <input type="text" id="itemDesc" placeholder="مثال: يقدم مع بطاطس وثوم وخبز" class="w-full bg-royal-50 border border-royal-200 focus:border-royal-700 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                </div>
+
+                <!-- Food / Drink Image Picker -->
+                <div class="bg-royal-50/80 border border-royal-200 rounded-2xl p-3 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-xs font-extrabold text-royal-900">صورة الصنف (أكل أو مشروبات)</label>
+                        <div class="w-16 h-12 rounded-xl bg-white border border-royal-200 overflow-hidden flex-shrink-0">
+                            <img id="itemImagePreview" src="" alt="معاينة الصنف" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="block text-[11px] font-bold text-slate-600 mb-1.5">صور جاهزة سريعة:</span>
+                        <div id="presetImagesContainer" class="grid grid-cols-4 gap-1.5"></div>
+                    </div>
+
+                    <label class="flex items-center justify-center gap-2 w-full bg-white hover:bg-royal-100 text-royal-800 border border-dashed border-royal-300 rounded-xl py-2 px-3 text-xs font-bold cursor-pointer transition">
+                        <i class="fa-solid fa-upload"></i>
+                        <span>رفع صورة من الهاتف</span>
+                        <input type="file" id="itemImageFile" accept="image/*" onchange="handleItemImageUpload(event)" class="hidden">
+                    </label>
+
+                    <input type="url" id="itemImageUrl" dir="ltr" oninput="handleItemImageUrlInput(event)" placeholder="أو الصق رابط صورة مباشر (https://...)" class="w-full bg-white border border-royal-200 focus:border-royal-700 rounded-xl px-3 py-2 text-xs outline-none">
+                </div>
+
+                <label class="flex items-center gap-3 p-3 bg-royal-50 rounded-xl cursor-pointer border border-royal-100">
+                    <input type="checkbox" id="itemAvailable" checked class="w-4 h-4 accent-royal-700">
+                    <span class="text-xs sm:text-sm font-bold text-slate-800">الصنف متوفر للطلب حالياً</span>
+                </label>
+
+                <div class="flex gap-2 pt-1">
+                    <button type="submit" class="flex-1 bg-royal-700 hover:bg-royal-800 text-white py-3 rounded-xl font-bold text-sm transition">حفظ الصنف</button>
+                    <button type="button" onclick="closeItemModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 rounded-xl font-bold text-sm transition">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logo Management Modal -->
+    <div id="logoModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-royal-900 flex items-center gap-2">
+                    <i class="fa-solid fa-image text-royal-700"></i> إدارة الشعار
+                </h3>
+                <button onclick="closeLogoModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500">يتم عرض الشعار كما هو بدون أي فلاتر أو تعديل على الألوان.</p>
+            <div class="flex justify-center">
+                <div class="w-28 h-28 rounded-full bg-white border-2 border-royal-200 p-1 overflow-hidden flex items-center justify-center">
+                    <img id="logoPreview" src="" alt="معاينة الشعار" class="w-full h-full object-contain rounded-full">
+                </div>
+            </div>
+            <label class="flex items-center justify-center gap-2 w-full bg-royal-50 hover:bg-royal-100 text-royal-800 border border-dashed border-royal-300 rounded-xl py-3 px-4 text-xs font-bold cursor-pointer transition">
+                <i class="fa-solid fa-upload"></i>
+                <span>رفع شعار من الجهاز</span>
+                <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+            </label>
+            <input type="url" id="logoUrlInput" dir="ltr" oninput="handleLogoUrlPreview(event)" placeholder="أو رابط صورة مباشر (https://...)" class="w-full bg-white border border-royal-200 focus:border-royal-700 rounded-xl px-3.5 py-2.5 text-xs outline-none">
+            <div class="flex gap-2">
+                <button type="button" onclick="saveLogoSettings()" class="flex-1 bg-royal-700 hover:bg-royal-800 text-white py-2.5 rounded-xl font-bold text-sm transition">حفظ الشعار</button>
+                <button type="button" onclick="removeCustomLogo()" class="bg-red-50 hover:bg-red-100 text-red-700 px-4 py-2.5 rounded-xl font-bold text-sm transition">إزالة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Jaib Wallet Modal -->
+    <div id="jaibModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl">
+            <h3 class="text-lg font-black text-royal-900 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-wallet text-royal-700"></i> إعدادات محفظة جيب
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">تظهر هذه البيانات للزبون عند اختيار الدفع عبر محفظة جيب.</p>
+            <form onsubmit="handleSaveJaibSettings(event)" class="space-y-4">
+                <textarea id="jaibInput" rows="3" required class="w-full bg-royal-50 border border-royal-200 focus:border-royal-700 rounded-xl p-3 text-sm outline-none resize-none"></textarea>
+                <div class="flex gap-2">
+                    <button type="submit" class="flex-1 bg-royal-700 hover:bg-royal-800 text-white py-3 rounded-xl font-bold text-sm transition">حفظ</button>
+                    <button type="button" onclick="closeJaibModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 rounded-xl font-bold text-sm transition">إغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Share Link Settings Modal -->
+    <div id="shareModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-royal-900 flex items-center gap-2">
+                    <i class="fa-solid fa-link text-royal-700"></i> رابط التطبيق والمشاركة
+                </h3>
+                <button onclick="closeShareSettingsModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500">احفظ رابط النشر للتطبيق أو انسخه أو شاركه مباشرة إلى واتساب.</p>
+            <input type="url" id="shareUrlInput" dir="ltr" placeholder="https://example.com/mahyoub" class="w-full bg-royal-50 border border-royal-200 focus:border-royal-700 rounded-xl px-3.5 py-2.5 text-xs outline-none">
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="saveShareUrlSettings()" class="flex-1 bg-royal-700 hover:bg-royal-800 text-white py-2.5 rounded-xl font-bold text-sm transition">حفظ الرابط</button>
+                <button type="button" onclick="copyShareUrl()" class="bg-royal-50 hover:bg-royal-100 text-royal-800 border border-royal-200 px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-copy"></i> نسخ
+                </button>
+                <button type="button" onclick="shareAppWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp"></i> واتساب
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change PIN Modal -->
+    <div id="pinModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl">
+            <h3 class="text-lg font-black text-royal-900 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-royal-700"></i> تغيير رمز الدخول
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">أدخل رمز PIN جديد لحماية لوحة الإدارة.</p>
+            <form onsubmit="handleSavePin(event)" class="space-y-4">
+                <input type="password" id="newPinInput" inputmode="numeric" minlength="4" required placeholder="رمز جديد (4 أرقام فأكثر)" class="w-full bg-royal-50 border border-royal-200 focus:border-royal-700 rounded-xl px-3.5 py-3 text-center text-lg font-black tracking-widest outline-none">
+                <div class="flex gap-2">
+                    <button type="submit" class="flex-1 bg-royal-700 hover:bg-royal-800 text-white py-3 rounded-xl font-bold text-sm transition">حفظ الرمز</button>
+                    <button type="button" onclick="closePinModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 rounded-xl font-bold text-sm transition">إغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl shadow-xl transition"></div>
+
+    <script>
+        const WHATSAPP_NUMBER = "967779506077";
+        const STORAGE_MENU_KEY = "mahyoub_menu_items_v1";
+        const STORAGE_PIN_KEY = "mahyoub_admin_pin_v1";
+        const STORAGE_LOGO_KEY = "mahyoub_logo_v1";
+        const STORAGE_JAIB_KEY = "mahyoub_jaib_info_v1";
+        const STORAGE_CUSTOMER_KEY = "mahyoub_customer_info_v1";
+        const STORAGE_SHARE_URL_KEY = "mahyoub_share_url_v1";
+        const DEFAULT_JAIB_INFO = "رقم محفظة جيب: 779506077 - باسم مطاعم وبروست المهيوب الحديث";
+
+        function makeSvgDataUrl(label, bgHex, accentHex) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="${bgHex}"/><circle cx="160" cy="92" r="46" fill="#FFFFFF" opacity="0.18"/><text x="160" y="103" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="900" fill="#FFFFFF">${label}</text><text x="160" y="156" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="${accentHex}">المهيوب الحديث</text></svg>`;
+            return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+        }
+
+        const DEFAULT_LOGO_DATA_URL = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="#FFFFFF" stroke="#0F4C81" stroke-width="8"/><circle cx="100" cy="100" r="78" fill="none" stroke="#1D6FD8" stroke-width="2.5" stroke-dasharray="6 5"/><text x="100" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-size="44" font-weight="900" fill="#0F4C81">MRB</text><text x="100" y="132" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="800" fill="#1D6FD8">المهيوب</text></svg>`)}`;
+
+        const FOOD_PRESETS = [
+            { label: "بروست", url: makeSvgDataUrl("BROAST", "#0F4C81", "#CFE3F8") },
+            { label: "شاورما", url: makeSvgDataUrl("SHAWARMA", "#1D6FD8", "#EAF3FC") },
+            { label: "مشويات", url: makeSvgDataUrl("GRILLS", "#0B3A63", "#9EC5F0") },
+            { label: "مقبلات", url: makeSvgDataUrl("SIDES", "#1565C0", "#EAF3FC") },
+            { label: "عصائر", url: makeSvgDataUrl("JUICE", "#0F4C81", "#E0F2FE") },
+            { label: "غازيات", url: makeSvgDataUrl("SODA", "#072744", "#CFE3F8") },
+            { label: "مياه", url: makeSvgDataUrl("WATER", "#1D6FD8", "#FFFFFF") }
+        ];
+
+        const CATEGORIES = [
+            "الكل",
+            "بروست ودجاج",
+            "شاورما وسندوتشات",
+            "مشويات",
+            "وجبات شعبية",
+            "مقبلات وبطاطس",
+            "عصائر ومشروبات"
+        ];
+
+        const DEFAULT_MENU_ITEMS = [
+            { id: "m-1", name: "بروست عادي (حبة كاملة)", category: "بروست ودجاج", price: 3600, desc: "يقدم مع بطاطس، ثوم، خبز، وشطة", image: FOOD_PRESETS[0].url, available: true },
+            { id: "m-2", name: "بروست حراق (حبة كاملة)", category: "بروست ودجاج", price: 3800, desc: "تتبيلة حارة مقرمشة مع البطاطس والثوم", image: FOOD_PRESETS[0].url, available: true },
+            { id: "m-3", name: "بروست عادي (نصف حبة)", category: "بروست ودجاج", price: 1800, desc: "4 قطع دجاج مقرمش مع بطاطس وثوم وخبز", image: FOOD_PRESETS[0].url, available: true },
+            { id: "m-4", name: "مسحب دجاج (8 قطع)", category: "بروست ودجاج", price: 1500, desc: "شرائح دجاج مقرمشة مع صوص الثوم والبطاطس", image: FOOD_PRESETS[0].url, available: true },
+            { id: "m-5", name: "شاورما عربي دجاج", category: "شاورما وسندوتشات", price: 1200, desc: "مقطعة مع بطاطس، مخلل، وصوص ثوم", image: FOOD_PRESETS[1].url, available: true },
+            { id: "m-6", name: "شاورما صاروخ", category: "شاورما وسندوتشات", price: 900, desc: "حجم كبير بخبز الصاج مع البطاطس والثوم", image: FOOD_PRESETS[1].url, available: true },
+            { id: "m-7", name: "سندوتش شاورما وسط", category: "شاورما وسندوتشات", price: 600, desc: "دجاج شاورما طازج مع المخلل والثوم", image: FOOD_PRESETS[1].url, available: true },
+            { id: "m-8", name: "برجر دجاج دبل بالجبن", category: "شاورما وسندوتشات", price: 1100, desc: "قطعتين دجاج مع جبن شيدر وخس وصوص خاص", image: FOOD_PRESETS[1].url, available: true },
+            { id: "m-9", name: "مشكل مشويات (كيلو)", category: "مشويات", price: 9500, desc: "كباب، شقف، شيش طاووق مع مقبلات وخبز", image: FOOD_PRESETS[2].url, available: true },
+            { id: "m-10", name: "نفر كباب لحم بلدي", category: "مشويات", price: 3500, desc: "أصياخ كباب طازج مشوي على الفحم", image: FOOD_PRESETS[2].url, available: true },
+            { id: "m-11", name: "نفر شيش طاووق", category: "مشويات", price: 2800, desc: "مكعبات دجاج متبلة مشوية على الفحم", image: FOOD_PRESETS[2].url, available: true },
+            { id: "m-12", name: "دجاج على الفحم (حبة)", category: "مشويات", price: 3600, desc: "متبلة بتتبيلة المهيوب الخاصة مع رز أو خبز", image: FOOD_PRESETS[2].url, available: true },
+            { id: "m-13", name: "حنيذ لحم بلدي (نفر)", category: "وجبات شعبية", price: 4500, desc: "لحم بلدي طازج مع رز مندي وسحاوق", image: FOOD_PRESETS[2].url, available: true },
+            { id: "m-14", name: "مندي دجاج (نصف حبة)", category: "وجبات شعبية", price: 1900, desc: "رز مندي بسمتي مع دجاج محمر وسحاوق", image: FOOD_PRESETS[0].url, available: true },
+            { id: "m-15", name: "فحسة لحم", category: "وجبات شعبية", price: 2200, desc: "تقدم ساخنة في المقلى مع الحلبة والخبز", image: FOOD_PRESETS[3].url, available: true },
+            { id: "m-16", name: "صحن بطاطس مقلي عائلي", category: "مقبلات وبطاطس", price: 1000, desc: "بطاطس ذهبية مقرمشة مع كاتشب وثوم", image: FOOD_PRESETS[3].url, available: true },
+            { id: "m-17", name: "صحن حمص / متبل", category: "مقبلات وبطاطس", price: 600, desc: "محضر طازجاً مع زيت الزيتون", image: FOOD_PRESETS[3].url, available: true },
+            { id: "m-18", name: "عصير مانجو طازج", category: "عصائر ومشروبات", price: 600, desc: "عصير طبيعي 100% بارد", image: FOOD_PRESETS[4].url, available: true },
+            { id: "m-19", name: "عصير أفوكادو بالعسل والمكسرات", category: "عصائر ومشروبات", price: 1000, desc: "غني وطازج مع العسل اليمني", image: FOOD_PRESETS[4].url, available: true },
+            { id: "m-20", name: "مشروب غازي (عائلي)", category: "عصائر ومشروبات", price: 700, desc: "بيبسي / سفن أب / ميرندا", image: FOOD_PRESETS[5].url, available: true }
+        ];
+
+        let menuItems = [];
+        let cart = {};
+        let selectedCategory = "الكل";
+        let isAdmin = false;
+        let adminPin = "1234";
+        let jaibWalletInfo = DEFAULT_JAIB_INFO;
+        let customShareUrl = "";
+        let draftItemImage = FOOD_PRESETS[0].url;
+        let draftLogoSrc = DEFAULT_LOGO_DATA_URL;
+
+        function safeGetStorage(key) {
+            try {
+                return localStorage.getItem(key);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function safeSetStorage(key, value) {
+            try {
+                localStorage.setItem(key, value);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function safeRemoveStorage(key) {
+            try {
+                localStorage.removeItem(key);
+            } catch (e) {}
+        }
+
+        function safeParseJSON(raw, fallback) {
+            if (!raw) return fallback;
+            try {
+                return JSON.parse(raw);
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        window.hideSplashScreen = function() {
+            const splash = document.getElementById('splashScreen');
+            if (!splash) return;
+            splash.classList.add('opacity-0');
+            setTimeout(() => splash.classList.add('hidden'), 180);
+        };
+
+        function showToast(msg, type = "success") {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-50 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl shadow-xl transition ${type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-royal-800' : 'bg-emerald-600'}`;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        function loadMenu() {
+            const raw = safeGetStorage(STORAGE_MENU_KEY);
+            const parsed = safeParseJSON(raw, null);
+            if (!Array.isArray(parsed) || parsed.length === 0) {
+                safeSetStorage(STORAGE_MENU_KEY, JSON.stringify(DEFAULT_MENU_ITEMS));
+                return [...DEFAULT_MENU_ITEMS];
+            }
+            return parsed.map((item, idx) => ({
+                id: String(item?.id || `m-${idx + 1}`),
+                name: String(item?.name || "صنف"),
+                category: String(item?.category || "بروست ودجاج"),
+                price: Number.isFinite(Number(item?.price)) ? Number(item.price) : 0,
+                desc: String(item?.desc || ""),
+                image: String(item?.image || FOOD_PRESETS[0].url),
+                available: item?.available !== false
+            }));
+        }
+
+        function saveMenu() {
+            if (!safeSetStorage(STORAGE_MENU_KEY, JSON.stringify(menuItems))) {
+                showToast("تعذر حفظ القائمة في المتصفح", "error");
+            }
+        }
+
+        function applySavedLogo() {
+            const saved = safeGetStorage(STORAGE_LOGO_KEY);
+            const src = (saved && saved.trim()) ? saved.trim() : DEFAULT_LOGO_DATA_URL;
+            draftLogoSrc = src;
+            ['splashLogo', 'headerLogo', 'loginLogo', 'logoPreview', 'adminPanelLogoPreview'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.style.filter = 'none';
+                    el.src = src;
+                }
+            });
+        }
+
+        function applyJaibInfo() {
+            const el = document.getElementById('jaibWalletDetails');
+            if (el) el.textContent = jaibWalletInfo;
+        }
+
+        function renderPresetImages() {
+            const container = document.getElementById('presetImagesContainer');
+            if (!container) return;
+            container.innerHTML = FOOD_PRESETS.map((p, idx) => `
+                <button type="button" onclick="selectPresetImage(${idx})" class="bg-white border border-royal-100 hover:border-royal-700 rounded-xl p-1 text-center transition">
+                    <img src="${p.url}" alt="${p.label}" class="w-full h-10 object-cover rounded-lg mb-1">
+                    <span class="block text-[10px] font-bold text-slate-700 truncate">${p.label}</span>
+                </button>
+            `).join('');
+        }
+
+        window.selectPresetImage = function(idx) {
+            const preset = FOOD_PRESETS[idx];
+            if (!preset) return;
+            draftItemImage = preset.url;
+            document.getElementById('itemImageUrl').value = '';
+            document.getElementById('itemImagePreview').src = preset.url;
+        };
+
+        window.handleItemImageUpload = function(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target && e.target.result;
+                if (!dataUrl) return;
+                draftItemImage = dataUrl;
+                document.getElementById('itemImageUrl').value = '';
+                document.getElementById('itemImagePreview').src = dataUrl;
+                showToast("تم اختيار صورة الصنف", "info");
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.handleItemImageUrlInput = function(event) {
+            const url = (event.target.value || '').trim();
+            if (url) {
+                draftItemImage = url;
+                document.getElementById('itemImagePreview').src = url;
+            }
+        };
+
+        function renderCategories() {
+            const bar = document.getElementById('categoriesBar');
+            if (!bar) return;
+            bar.innerHTML = CATEGORIES.map(cat => {
+                const active = cat === selectedCategory;
+                return `
+                    <button onclick="selectCategory('${cat}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition border ${active ? 'bg-royal-700 text-white border-royal-700 shadow' : 'bg-white text-royal-800 border-royal-200 hover:bg-royal-50'}">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.selectCategory = function(cat) {
+            selectedCategory = cat;
+            renderCategories();
+            renderMenu();
+        };
+
+        function renderMenu() {
+            const searchEl = document.getElementById('searchInput');
+            const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+            const filtered = menuItems.filter(item => {
+                const matchCat = selectedCategory === "الكل" || item.category === selectedCategory;
+                const matchQuery = !query || item.name.toLowerCase().includes(query) || (item.desc || '').toLowerCase().includes(query);
+                const matchAvail = isAdmin || item.available !== false;
+                return matchCat && matchQuery && matchAvail;
+            });
+
+            const grid = document.getElementById('menuGrid');
+            const empty = document.getElementById('emptyState');
+            if (!grid || !empty) return;
+
+            if (!filtered.length) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(item => {
+                const isAvailable = item.available !== false;
+                const inCartQty = cart[item.id]?.qty || 0;
+                return `
+                    <div class="bg-white rounded-2xl p-4 border ${isAvailable ? 'border-royal-100' : 'border-slate-200 opacity-75'} shadow-sm card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="relative w-full h-36 rounded-xl overflow-hidden bg-royal-50 mb-3 border border-royal-100">
+                                <img src="${item.image || FOOD_PRESETS[0].url}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${FOOD_PRESETS[0].url}';">
+                                <span class="absolute top-2 right-2 text-[11px] font-bold text-royal-800 bg-white/95 px-2.5 py-0.5 rounded-full shadow-sm">${item.category}</span>
+                                ${!isAvailable ? `<span class="absolute top-2 left-2 text-[11px] font-bold text-white bg-red-600 px-2.5 py-0.5 rounded-full shadow-sm">نفد مؤقتاً</span>` : ''}
+                            </div>
+                            <h3 class="text-base font-extrabold text-slate-900 leading-snug">${item.name}</h3>
+                            ${item.desc ? `<p class="text-xs text-slate-500 mt-1 leading-relaxed">${item.desc}</p>` : ''}
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-royal-50 flex items-center justify-between gap-2">
+                            <div class="text-royal-800 font-black text-base">
+                                ${Number(item.price).toLocaleString('en-US')} <span class="text-xs font-bold">ريال</span>
+                            </div>
+
+                            ${isAdmin ? `
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="openItemModal('${item.id}')" class="bg-royal-50 hover:bg-royal-100 text-royal-800 px-3 py-1.5 rounded-xl text-xs font-bold transition">تعديل</button>
+                                    <button onclick="deleteMenuItem('${item.id}')" class="bg-red-50 hover:bg-red-100 text-red-700 px-2.5 py-1.5 rounded-xl text-xs font-bold transition"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            ` : `
+                                ${isAvailable ? (
+                                    inCartQty > 0 ? `
+                                        <div class="flex items-center gap-1.5 bg-royal-50 border border-royal-200 rounded-xl p-1">
+                                            <button onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-royal-800 font-black text-sm shadow-sm">-</button>
+                                            <span class="text-xs font-black text-royal-900 px-1.5">${inCartQty}</span>
+                                            <button onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-royal-700 text-white font-black text-sm shadow-sm">+</button>
+                                        </div>
+                                    ` : `
+                                        <button onclick="addToCart('${item.id}')" class="bg-royal-700 hover:bg-royal-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                                            <i class="fa-solid fa-plus"></i> أضف للسلة
+                                        </button>
+                                    `
+                                ) : `<span class="text-xs font-bold text-slate-400">غير متوفر</span>`}
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.addToCart = function(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (!item || item.available === false) return;
+            if (!cart[itemId]) {
+                cart[itemId] = { item, qty: 1 };
+            } else {
+                cart[itemId].qty += 1;
+            }
+            updateCartBadge();
+            renderMenu();
+            showToast(`تمت إضافة ${item.name}`);
+        };
+
+        window.updateCartQty = function(itemId, delta) {
+            if (!cart[itemId]) return;
+            cart[itemId].qty += delta;
+            if (cart[itemId].qty <= 0) delete cart[itemId];
+            updateCartBadge();
+            renderMenu();
+            renderCartModal();
+        };
+
+        function updateCartBadge() {
+            const count = Object.values(cart).reduce((sum, entry) => sum + entry.qty, 0);
+            const badge = document.getElementById('cartCountBadge');
+            if (badge) badge.textContent = count;
+        }
+
+        window.openCartModal = function() {
+            renderCartModal();
+            document.getElementById('cartModal').classList.remove('hidden');
+        };
+        window.closeCartModal = function() {
+            document.getElementById('cartModal').classList.add('hidden');
+        };
+
+        function renderCartModal() {
+            const entries = Object.values(cart);
+            const container = document.getElementById('cartItemsContainer');
+            const emptyMsg = document.getElementById('cartEmptyMsg');
+            const checkoutSection = document.getElementById('checkoutFormSection');
+
+            if (!entries.length) {
+                container.innerHTML = '';
+                emptyMsg.classList.remove('hidden');
+                checkoutSection.classList.add('hidden');
+                return;
+            }
+
+            emptyMsg.classList.add('hidden');
+            checkoutSection.classList.remove('hidden');
+
+            let total = 0;
+            container.innerHTML = entries.map(({ item, qty }) => {
+                const sub = item.price * qty;
+                total += sub;
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-royal-50/70 border border-royal-100 rounded-2xl p-3">
+                        <div class="min-w-0">
+                            <p class="text-sm font-extrabold text-slate-900 truncate">${item.name}</p>
+                            <p class="text-xs text-royal-800 font-bold">${Number(item.price).toLocaleString('en-US')} × ${qty} = ${sub.toLocaleString('en-US')} ريال</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <button onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-royal-200 font-black text-royal-800">-</button>
+                            <span class="text-xs font-black px-1">${qty}</span>
+                            <button onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-royal-700 text-white font-black">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cartTotalText').textContent = `${total.toLocaleString('en-US')} ريال`;
+            togglePaymentInfo();
+        }
+
+        window.togglePaymentInfo = function() {
+            const method = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'cash';
+            document.getElementById('jaibPaymentBox').classList.toggle('hidden', method !== 'jaib');
+        };
+
+        window.sendWhatsAppOrder = function() {
+            const entries = Object.values(cart);
+            if (!entries.length) return;
+
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+            const remember = document.getElementById('rememberCustomer').checked;
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'cash';
+            const notes = document.getElementById('customerNotes').value.trim();
+
+            if (!name || !phone || !address) {
+                showToast("يرجى إدخال الاسم ورقم الجوال والعنوان", "error");
+                return;
+            }
+
+            if (remember) {
+                safeSetStorage(STORAGE_CUSTOMER_KEY, JSON.stringify({ name, phone, address }));
+            } else {
+                safeRemoveStorage(STORAGE_CUSTOMER_KEY);
+            }
+
+            const paymentLabel = paymentMethod === 'jaib'
+                ? `محفظة جيب - ${jaibWalletInfo}`
+                : "الدفع عند الاستلام";
+
+            let total = 0;
+            let message = `*طلب جديد - مطاعم وبروست المهيوب الحديث*\n`;
+            message += `━━━━━━━━━━━━━━━━━━━━\n`;
+            entries.forEach(({ item, qty }, idx) => {
+                const sub = item.price * qty;
+                total += sub;
+                message += `${idx + 1}. *${item.name}*\n   الكمية: ${qty} × ${item.price} = ${sub} ريال\n`;
+            });
+            message += `━━━━━━━━━━━━━━━━━━━━\n`;
+            message += `*الإجمالي الكلي: ${total.toLocaleString('en-US')} ريال يمني*\n\n`;
+            message += `👤 *الاسم:* ${name}\n`;
+            message += `📱 *رقم الجوال/واتساب:* ${phone}\n`;
+            message += `📍 *العنوان:* ${address}\n`;
+            message += `💳 *طريقة الدفع:* ${paymentLabel}\n`;
+            message += `🚚 *يوجد لدينا توصيل:* +967779506077\n`;
+            if (notes) message += `📝 *ملاحظات:* ${notes}\n`;
+
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+        };
+
+        // Admin Auth
+        window.openPinLoginModal = function() {
+            document.getElementById('pinLoginInput').value = '';
+            document.getElementById('pinLoginModal').classList.remove('hidden');
+        };
+        window.closePinLoginModal = function() {
+            document.getElementById('pinLoginModal').classList.add('hidden');
+        };
+        window.handleAdminLogin = function(e) {
+            e.preventDefault();
+            const pin = document.getElementById('pinLoginInput').value.trim();
+            if (pin === adminPin) {
+                isAdmin = true;
+                closePinLoginModal();
+                document.getElementById('adminToolbar').classList.remove('hidden');
+                document.getElementById('adminBadge').classList.remove('hidden');
+                document.getElementById('adminLoginBtn').classList.add('hidden');
+                applySavedLogo();
+                renderMenu();
+                showToast("تم تسجيل الدخول إلى لوحة الإدارة");
+            } else {
+                showToast("رمز الدخول غير صحيح", "error");
+            }
+        };
+        window.logoutAdmin = function() {
+            isAdmin = false;
+            document.getElementById('adminToolbar').classList.add('hidden');
+            document.getElementById('adminBadge').classList.add('hidden');
+            document.getElementById('adminLoginBtn').classList.remove('hidden');
+            renderMenu();
+            showToast("تم تسجيل الخروج من الإدارة", "info");
+        };
+
+        // Item CRUD
+        window.openItemModal = function(itemId = null) {
+            document.getElementById('itemImageFile').value = '';
+            if (itemId) {
+                const item = menuItems.find(i => i.id === itemId);
+                if (!item) return;
+                document.getElementById('itemModalTitle').textContent = "تعديل الصنف / السعر";
+                document.getElementById('editItemId').value = item.id;
+                document.getElementById('itemName').value = item.name;
+                document.getElementById('itemCategory').value = item.category;
+                document.getElementById('itemPrice').value = item.price;
+                document.getElementById('itemDesc').value = item.desc || '';
+                document.getElementById('itemAvailable').checked = item.available !== false;
+                draftItemImage = item.image || FOOD_PRESETS[0].url;
+                document.getElementById('itemImageUrl').value = draftItemImage.startsWith('data:') ? '' : draftItemImage;
+                document.getElementById('itemImagePreview').src = draftItemImage;
+            } else {
+                document.getElementById('itemModalTitle').textContent = "إضافة صنف جديد";
+                document.getElementById('editItemId').value = '';
+                document.getElementById('itemName').value = '';
+                document.getElementById('itemPrice').value = '';
+                document.getElementById('itemDesc').value = '';
+                document.getElementById('itemAvailable').checked = true;
+                draftItemImage = FOOD_PRESETS[0].url;
+                document.getElementById('itemImageUrl').value = '';
+                document.getElementById('itemImagePreview').src = draftItemImage;
+            }
+            document.getElementById('itemModal').classList.remove('hidden');
+        };
+        window.closeItemModal = function() {
+            document.getElementById('itemModal').classList.add('hidden');
+        };
+        window.saveMenuItem = function(e) {
+            e.preventDefault();
+            const id = document.getElementById('editItemId').value;
+            const urlInput = (document.getElementById('itemImageUrl').value || '').trim();
+            const finalImage = urlInput || draftItemImage || FOOD_PRESETS[0].url;
+            const payload = {
+                name: document.getElementById('itemName').value.trim(),
+                category: document.getElementById('itemCategory').value,
+                price: Number(document.getElementById('itemPrice').value),
+                desc: document.getElementById('itemDesc').value.trim(),
+                image: finalImage,
+                available: document.getElementById('itemAvailable').checked
+            };
+
+            if (id) {
+                const idx = menuItems.findIndex(i => i.id === id);
+                if (idx !== -1) menuItems[idx] = { ...menuItems[idx], ...payload };
+                showToast("تم تحديث الصنف والسعر");
+            } else {
+                menuItems.unshift({ id: `m-${Date.now()}`, ...payload });
+                showToast("تمت إضافة الصنف الجديد");
+            }
+
+            saveMenu();
+            closeItemModal();
+            renderMenu();
+        };
+        window.deleteMenuItem = function(itemId) {
+            menuItems = menuItems.filter(i => i.id !== itemId);
+            delete cart[itemId];
+            saveMenu();
+            updateCartBadge();
+            renderMenu();
+            showToast("تم حذف الصنف", "info");
+        };
+
+        // Logo Management
+        window.openLogoModal = function() {
+            const saved = safeGetStorage(STORAGE_LOGO_KEY) || '';
+            document.getElementById('logoUrlInput').value = saved.startsWith('data:') ? '' : saved;
+            document.getElementById('logoPreview').src = draftLogoSrc || DEFAULT_LOGO_DATA_URL;
+            document.getElementById('logoModal').classList.remove('hidden');
+        };
+        window.closeLogoModal = function() {
+            document.getElementById('logoModal').classList.add('hidden');
+        };
+        window.handleLogoUpload = function(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target && e.target.result;
+                if (!dataUrl) return;
+                draftLogoSrc = dataUrl;
+                safeSetStorage(STORAGE_LOGO_KEY, dataUrl);
+                applySavedLogo();
+                showToast("تم حفظ الشعار الجديد");
+            };
+            reader.readAsDataURL(file);
+        };
+        window.handleLogoUrlPreview = function(event) {
+            const url = (event.target.value || '').trim();
+            if (url) {
+                draftLogoSrc = url;
+                document.getElementById('logoPreview').src = url;
+            }
+        };
+        window.saveLogoSettings = function() {
+            const url = (document.getElementById('logoUrlInput').value || '').trim();
+            const finalLogo = url || draftLogoSrc || DEFAULT_LOGO_DATA_URL;
+            safeSetStorage(STORAGE_LOGO_KEY, finalLogo);
+            applySavedLogo();
+            closeLogoModal();
+            showToast("تم حفظ الشعار");
+        };
+        window.removeCustomLogo = function() {
+            safeRemoveStorage(STORAGE_LOGO_KEY);
+            draftLogoSrc = DEFAULT_LOGO_DATA_URL;
+            applySavedLogo();
+            closeLogoModal();
+            showToast("تمت إزالة الشعار المخصص", "info");
+        };
+
+        // Share Link
+        function getShareUrl() {
+            const trimmed = (customShareUrl || '').trim();
+            if (trimmed) return trimmed;
+            return window.location.href || '';
+        }
+
+        window.shareAppWhatsApp = function() {
+            const url = getShareUrl();
+            const text = `🍽️ *مطاعم وبروست المهيوب الحديث*\n📍 صنعاء - شارع تعز - بعد جسر دار سلم - الثلاثين\n🚚 يوجد لدينا توصيل: 779506077 (+967779506077)\n\nتصفح القائمة والأسعار واطلب مباشرة:\n${url}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        };
+
+        window.openShareSettingsModal = function() {
+            document.getElementById('shareUrlInput').value = customShareUrl || getShareUrl();
+            document.getElementById('shareModal').classList.remove('hidden');
+        };
+        window.closeShareSettingsModal = function() {
+            document.getElementById('shareModal').classList.add('hidden');
+        };
+        window.saveShareUrlSettings = function() {
+            const val = (document.getElementById('shareUrlInput').value || '').trim();
+            customShareUrl = val;
+            if (val) safeSetStorage(STORAGE_SHARE_URL_KEY, val);
+            else safeRemoveStorage(STORAGE_SHARE_URL_KEY);
+            closeShareSettingsModal();
+            showToast("تم حفظ رابط التطبيق");
+        };
+        window.copyShareUrl = function() {
+            const url = (document.getElementById('shareUrlInput').value || '').trim() || getShareUrl();
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url);
+                } else {
+                    const tmp = document.createElement('textarea');
+                    tmp.value = url;
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tmp);
+                }
+                showToast("تم نسخ رابط التطبيق", "info");
+            } catch (e) {
+                showToast("تعذر نسخ الرابط", "error");
+            }
+        };
+
+        // Jaib Modal
+        window.openJaibModal = function() {
+            document.getElementById('jaibInput').value = jaibWalletInfo;
+            document.getElementById('jaibModal').classList.remove('hidden');
+        };
+        window.closeJaibModal = function() {
+            document.getElementById('jaibModal').classList.add('hidden');
+        };
+        window.handleSaveJaibSettings = function(e) {
+            e.preventDefault();
+            const val = document.getElementById('jaibInput').value.trim();
+            if (!val) return;
+            jaibWalletInfo = val;
+            safeSetStorage(STORAGE_JAIB_KEY, val);
+            applyJaibInfo();
+            closeJaibModal();
+            showToast("تم حفظ بيانات محفظة جيب");
+        };
+
+        // PIN Modal
+        window.openPinModal = function() {
+            document.getElementById('newPinInput').value = '';
+            document.getElementById('pinModal').classList.remove('hidden');
+        };
+        window.closePinModal = function() {
+            document.getElementById('pinModal').classList.add('hidden');
+        };
+        window.handleSavePin = function(e) {
+            e.preventDefault();
+            const pin = document.getElementById('newPinInput').value.trim();
+            if (pin.length < 4) return;
+            adminPin = pin;
+            safeSetStorage(STORAGE_PIN_KEY, pin);
+            closePinModal();
+            showToast("تم تغيير رمز الدخول بنجاح");
+        };
+
+        // Hard safety timeout so preloader can never stay stuck
+        setTimeout(hideSplashScreen, 550);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const savedPin = safeGetStorage(STORAGE_PIN_KEY);
+                if (savedPin) adminPin = String(savedPin);
+
+                const savedJaib = safeGetStorage(STORAGE_JAIB_KEY);
+                if (savedJaib && savedJaib.trim()) jaibWalletInfo = savedJaib.trim();
+
+                const savedShareUrl = safeGetStorage(STORAGE_SHARE_URL_KEY);
+                if (savedShareUrl && savedShareUrl.trim()) customShareUrl = savedShareUrl.trim();
+
+                const savedCustomer = safeParseJSON(safeGetStorage(STORAGE_CUSTOMER_KEY), null);
+                if (savedCustomer && typeof savedCustomer === 'object') {
+                    if (savedCustomer.name) document.getElementById('customerName').value = savedCustomer.name;
+                    if (savedCustomer.phone) document.getElementById('customerPhone').value = savedCustomer.phone;
+                    if (savedCustomer.address) document.getElementById('customerAddress').value = savedCustomer.address;
+                }
+
+                menuItems = loadMenu();
+                applySavedLogo();
+                applyJaibInfo();
+                renderPresetImages();
+                renderCategories();
+                renderMenu();
+            } catch (e) {
+                menuItems = [...DEFAULT_MENU_ITEMS];
+                renderCategories();
+                renderMenu();
+            } finally {
+                setTimeout(hideSplashScreen, 250);
+            }
+        });
+    </script>
+</body>
+</html>
